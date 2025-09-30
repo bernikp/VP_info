@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Migracija Avtorizacijskega Sistema</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-6">
+    <div class="max-w-7xl mx-auto">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden mb-6">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white">
+                <h1 class="text-3xl font-bold mb-2">Migracija Avtorizacijskega Sistema</h1>
+                <p class="text-blue-100">B24 → Vynamic Payments Platform</p>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="border-b border-gray-200">
+                <nav class="flex overflow-x-auto">
+                    <button id="overview-tab" class="tab-button flex items-center gap-2 px-6 py-4 font-medium transition-colors whitespace-nowrap text-blue-600 border-b-2 border-blue-600 bg-blue-50" data-tab="overview">
+                        <i data-lucide="server" class="w-4 h-4"></i>
+                        Faze Projekta
+                    </button>
+                    <button id="infrastructure-tab" class="tab-button flex items-center gap-2 px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-50" data-tab="infrastructure">
+                        <i data-lucide="network" class="w-4 h-4"></i>
+                        Infrastruktura
+                    </button>
+                    <button id="tools-tab" class="tab-button flex items-center gap-2 px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-50" data-tab="tools">
+                        <i data-lucide="wrench" class="w-4 h-4"></i>
+                        Orodja
+                    </button>
+                    <button id="documentation-tab" class="tab-button flex items-center gap-2 px-6 py-4 font-medium transition-colors whitespace-nowrap text-gray-600 hover:text-gray-900 hover:bg-gray-50" data-tab="documentation">
+                        <i data-lucide="file-text" class="w-4 h-4"></i>
+                        Dokumentacija
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Tab Content -->
+        <div id="tab-content">
+            <!-- Overview Tab Content -->
+            <div id="overview-content" class="tab-panel active">
+                <div class="space-y-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 p-6 rounded-lg border border-blue-200">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-2">Projekt Migracije Avtorizacijskega Sistema</h2>
+                        <p class="text-gray-600">
+                            Postopna migracija z obstoječega B24 sistema na Vynamic Payments avtorizacijsko platformo
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="font-semibold text-lg mb-4 text-gray-800">Faze Migracije</h3>
+                        <div class="flex flex-wrap items-center justify-center gap-3">
+                            <!-- Phase 0 -->
+                            <div class="phase-container">
+                                <button data-phase="phase0" class="phase-button flex flex-col items-center transition-all scale-105">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-500 text-white border-green-600">
+                                        1
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                        <span class="font-medium text-sm text-gray-900">Faza 0</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">V produkciji</span>
+                                </button>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 mt-0"></i>
+
+                            <!-- Phase 1a -->
+                            <div class="phase-container">
+                                <button data-phase="phase1a" class="phase-button flex flex-col items-center transition-all hover:scale-105">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-100 text-green-700 border-green-300">
+                                        2
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                                        <span class="font-medium text-sm text-gray-700">Faza 1a</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">V produkciji</span>
+                                </button>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 mt-0"></i>
+
+                            <!-- Phase 3 -->
+                            <div class="phase-container">
+                                <button data-phase="phase3" class="phase-button flex flex-col items-center transition-all hover:scale-105">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-blue-100 text-blue-700 border-blue-300">
+                                        3
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <i data-lucide="circle" class="w-4 h-4 text-blue-500 fill-blue-500"></i>
+                                        <span class="font-medium text-sm text-gray-700">Faza 3</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">V razvoju</span>
+                                </button>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 mt-0"></i>
+
+                            <!-- Phase 1b -->
+                            <div class="phase-container">
+                                <button data-phase="phase1b" class="phase-button flex flex-col items-center transition-all hover:scale-105">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-gray-100 text-gray-500 border-gray-300">
+                                        4
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <i data-lucide="circle" class="w-4 h-4 text-gray-400"></i>
+                                        <span class="font-medium text-sm text-gray-700">Faza 1b</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Načrtovano</span>
+                                </button>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 mt-0"></i>
+
+                            <!-- Phase 2 -->
+                            <div class="phase-container">
+                                <button data-phase="phase2" class="phase-button flex flex-col items-center transition-all hover:scale-105">
+                                    <div class="w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-gray-100 text-gray-500 border-gray-300">
+                                        5
+                                    </div>
+                                    <div class="flex items-center gap-1 mb-1">
+                                        <i data-lucide="circle" class="w-4 h-4 text-gray-400"></i>
+                                        <span class="font-medium text-sm text-gray-700">Faza 2</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">Načrtovano</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase Details -->
+                    <div id="phase-details" class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+
+                    <!-- Development Info -->
+                    <div id="development-info" class="bg-white p-5 rounded-lg border border-gray-200 shadow-sm">
+                        <!-- Content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Infrastructure Tab Content -->
+            <div id="infrastructure-content" class="tab-panel hidden">
+                <div class="space-y-6">
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="network" class="w-6 h-6 text-blue-600"></i>
+                            Povezave B24 ↔ VP
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="connection-item flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                                <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded font-mono text-sm">
+                                    DEV2
+                                </div>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                <div class="px-3 py-1 bg-green-100 text-green-700 rounded font-mono text-sm">
+                                    VIT-1, VIT-2
+                                </div>
+                                <span class="text-xs text-gray-500 italic">odvisno od BIN/prefix</span>
+                            </div>
+                            <div class="connection-item flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                                <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded font-mono text-sm">
+                                    DEV1
+                                </div>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                <div class="px-3 py-1 bg-green-100 text-green-700 rounded font-mono text-sm">
+                                    SIT-1
+                                </div>
+                                <span class="text-xs text-gray-500 italic"></span>
+                            </div>
+                            <div class="connection-item flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                                <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded font-mono text-sm">
+                                    TES2
+                                </div>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                <div class="px-3 py-1 bg-green-100 text-green-700 rounded font-mono text-sm">
+                                    PRE-PROD
+                                </div>
+                                <span class="text-xs text-gray-500 italic"></span>
+                            </div>
+                            <div class="connection-item flex items-center gap-4 p-3 bg-gray-50 rounded-lg">
+                                <div class="px-3 py-1 bg-blue-100 text-blue-700 rounded font-mono text-sm">
+                                    PRO1
+                                </div>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                <div class="px-3 py-1 bg-green-100 text-green-700 rounded font-mono text-sm">
+                                    PROD
+                                </div>
+                                <span class="text-xs text-gray-500 italic"></span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                            <p class="text-sm text-blue-800">
+                                <strong>Opomba:</strong> Konfiguracija po okoljih je zavedena v datoteki 
+                                <a 
+                                    href="https://bankart.sharepoint.com/:x:/s/Testteam327/EfJpVqjhkm9MinSernYcpnIBor42cRuO6Yh3pDcFye5ASg?e=rR8EPf&wdLOR=cBF6FB991-B87D-4C1C-A2E3-82F8457B8B4F" 
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="underline ml-1 hover:text-blue-900"
+                                >
+                                    VP online prefixes
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="text-xl font-bold text-gray-800 mb-4">Back Office Flow</h3>
+                        <p class="text-sm text-gray-600 mb-4">
+                            Streaming avtorizacij iz Vynamic TM do BO sistemov (ATMO, POSO, Athena, DWH)
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <div class="flow-step flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mb-2">
+                                    1
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-800 text-sm">VP TM</div>
+                                    <div class="text-xs text-gray-500">Vynamic Transaction Middleware</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400"></i>
+                            <div class="flow-step flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mb-2">
+                                    2
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-800 text-sm">Kafka</div>
+                                    <div class="text-xs text-gray-500">DN json + BK flat json topic</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400"></i>
+                            <div class="flow-step flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mb-2">
+                                    3
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-800 text-sm">DN.GPSDN</div>
+                                    <div class="text-xs text-gray-500">Vmesna SQL baza (DN vrednosti)</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400"></i>
+                            <div class="flow-step flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mb-2">
+                                    4
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-800 text-sm">GPS baza</div>
+                                    <div class="text-xs text-gray-500">Obstoječa vmesna SQL baza (mapiranje v B24 vrednosti)</div>
+                                </div>
+                            </div>
+                            <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400"></i>
+                            <div class="flow-step flex flex-col items-center">
+                                <div class="w-12 h-12 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold mb-2">
+                                    5
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-semibold text-gray-800 text-sm">BO baza</div>
+                                    <div class="text-xs text-gray-500">Obstoječa končna SQL baza</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Tab Content -->
+            <div id="tools-content" class="tab-panel hidden">
+                <div class="space-y-4">
+                    <!-- Kafka Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    Kafka (Conduktor)
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Message broker za streaming avtorizacij</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <a
+                                href="https://conduktor.tbankart.si/login"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-blue-600 hover:text-blue-800 underline text-sm font-mono"
+                            >
+                                https://conduktor.tbankart.si/login
+                            </a>
+                        </div>
+
+                        <div class="mb-3 p-2 bg-gray-50 rounded border border-gray-200">
+                            <span class="text-xs font-semibold text-gray-700">Credentials: </span>
+                            <span class="text-xs text-gray-600 font-mono">ckafkaDevl, Test</span>
+                        </div>
+
+                        <div class="mt-3">
+                            <h4 class="text-sm font-semibold text-gray-700 mb-2">Kafka Topici:</h4>
+                            <ul class="space-y-1">
+                                <li class="text-xs text-gray-600 font-mono bg-gray-50 p-2 rounded">vp-vit-2-transaction-log-atm-events (DN topic)</li>
+                                <li class="text-xs text-gray-600 font-mono bg-gray-50 p-2 rounded">vp-vit-2-transaction-log-pos-events (DN topic)</li>
+                                <li class="text-xs text-gray-600 font-mono bg-gray-50 p-2 rounded">vp-vit-2-transaction-log-other-events (DN topic)</li>
+                                <li class="text-xs text-gray-600 font-mono bg-gray-50 p-2 rounded">vp-vit-2-transaction-log-events-ATM-transaction (Bankart flat JSON)</li>
+                                <li class="text-xs text-gray-600 font-mono bg-gray-50 p-2 rounded">vp-vit-2-transaction-log-events-POS-transaction (Bankart flat JSON)</li>
+                            </ul>
+                        </div>
+
+                        <div class="mt-3">
+                            <h4 class="text-sm font-semibold text-gray-700 mb-2">Kafka Headers (DN topici):</h4>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <div class="p-2 bg-gray-50 rounded border border-gray-200 text-sm font-mono text-gray-700">DATETIME (UTF format)</div>
+                                <div class="p-2 bg-gray-50 rounded border border-gray-200 text-sm font-mono text-gray-700">TERMINALLOGICALNETWORK</div>
+                                <div class="p-2 bg-gray-50 rounded border border-gray-200 text-sm font-mono text-gray-700">TERMINALOWNERFIID</div>
+                                <div class="p-2 bg-gray-50 rounded border border-gray-200 text-sm font-mono text-gray-700">CARDISSUERFIID</div>
+                                <div class="p-2 bg-gray-50 rounded border border-gray-200 text-sm font-mono text-gray-700">CARDLOGICALNETWORK</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OCM Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    OCM (Vynamic)
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Online Configuration Manager - dostop do Vynamic platforme</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-3">
+                            <h4 class="text-sm font-semibold text-gray-700 mb-2">Okolja:</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center gap-3 text-sm">
+                                    <span class="font-semibold text-gray-700 w-24">VIT-2</span>
+                                    <a
+                                        href="https://routing.vp-vit-2.apps.bkrhostest.bankart.si/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-blue-600 hover:text-blue-800 underline font-mono text-xs flex-1"
+                                    >
+                                        https://routing.vp-vit-2.apps.bkrhostest.bankart.si/
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <span class="font-semibold text-gray-700 w-24">SIT-1</span>
+                                    <a
+                                        href="https://routing.vp-sit-1.apps.bkrhostest.bankart.si/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-blue-600 hover:text-blue-800 underline font-mono text-xs flex-1"
+                                    >
+                                        https://routing.vp-sit-1.apps.bkrhostest.bankart.si/
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <span class="font-semibold text-gray-700 w-24">PRE-PROD</span>
+                                    <a
+                                        href="https://routing.vp-preprod-1-alpha.apps.bkrhostest.bankart.si/"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="text-blue-600 hover:text-blue-800 underline font-mono text-xs flex-1"
+                                    >
+                                        https://routing.vp-preprod-1-alpha.apps.bkrhostest.bankart.si/
+                                    </a>
+                                </div>
+                                <div class="flex items-center gap-3 text-sm">
+                                    <span class="font-semibold text-gray-700 w-24">PROD</span>
+                                    <span class="text-blue-600 underline font-mono text-xs flex-1">URL bo dodan</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Model Browser Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    Model Browser
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Pregled podatkovnih modelov Vynamic platforme</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <a
+                                href="https://model-browser-routing.vp-vit-2.apps.bkrhostest.bankart.si/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-blue-600 hover:text-blue-800 underline text-sm font-mono"
+                            >
+                                https://model-browser-routing.vp-vit-2.apps.bkrhostest.bankart.si/
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Versatest Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    Versatest
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Testno orodje za simulacijo transakcij</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <a
+                                href="https://bkversatestweb.bankart.si/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-blue-600 hover:text-blue-800 underline text-sm font-mono"
+                            >
+                                https://bkversatestweb.bankart.si/
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- JSON Viewer Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    JSON Viewer
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">Orodje za pregledovanje JSON struktur</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <a
+                                href="https://jsonviewer.stack.hu/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="text-blue-600 hover:text-blue-800 underline text-sm font-mono"
+                            >
+                                https://jsonviewer.stack.hu/
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- ISO Template Editor Tool -->
+                    <div class="tool-item bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-5 h-5 text-blue-600"></i>
+                                    ISO Template Editor
+                                </h3>
+                                <p class="text-sm text-gray-600 mt-1">DN orodje za pregled ISO polj, TM facetov in mapaž</p>
+                            </div>
+                        </div>
+
+                        <div class="mb-3 p-2 bg-gray-50 rounded border border-gray-200">
+                            <span class="text-xs font-semibold text-gray-700">Lokacija: </span>
+                            <span class="text-xs text-gray-600 font-mono">\\\\BKDEBELI\\Bankart\\Skupno\\Migracija na Vynamic Payments avtorizacijsko platformo\\ISO Template Editor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Documentation Tab Content -->
+            <div id="documentation-content" class="tab-panel hidden">
+                <div class="space-y-4">
+                    <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+                        <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-5 h-5 text-blue-600"></i>
+                            Bankart Dokumentacija
+                        </h3>
+                        <div class="space-y-3">
+                            <div class="doc-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-semibold text-gray-700 mb-1">Popis polj v BO sistemih</h4>
+                                <p class="text-sm text-gray-600 mb-2">Podrobna specifikacija polj v B24 sistemih</p>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 underline text-sm">
+                                    \\bkdebeli\Bankart\...\B24 fields_v1_interno.xlsx
+                                </a>
+                            </div>
+
+                            <div class="doc-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-semibold text-gray-700 mb-1">Specifikacija za BO razvoj</h4>
+                                <p class="text-sm text-gray-600 mb-2">Tehnična specifikacija mapiranja in streaminga</p>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 underline text-sm">
+                                    Teams chat: BO & Vynamic - Transaction Log
+                                </a>
+                            </div>
+
+                            <div class="doc-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-semibold text-gray-700 mb-1">VP online prefixes</h4>
+                                <p class="text-sm text-gray-600 mb-2">Konfiguracija BIN/prefix po okoljih</p>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 underline text-sm">
+                                    SharePoint: VP online prefixes
+                                </a>
+                            </div>
+
+                            <div class="doc-item p-4 bg-gray-50 rounded-lg border border-gray-200">
+                                <h4 class="font-semibold text-gray-700 mb-1">Support B24 tokens</h4>
+                                <p class="text-sm text-gray-600 mb-2">Seznam podprtih tokenov in potrebne transakcije</p>
+                                <a href="#" class="text-blue-600 hover:text-blue-800 underline text-sm">
+                                    SharePoint: Support B24 tokens
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // State management
+        let activeTab = 'overview';
+        let selectedOverviewPhase = 'phase0';
+
+        // Data structures
+        const phases = {
+            phase0: {
+                title: 'Faza 0: Bridge med B24 in Vynamic',
+                status: 'completed',
+                description: 'Vzpostavitev povezave med obstoječim B24 sistemom in novim Vynamic platformo',
+                production: 'V produkciji',
+                overviewDescription: 'Obstoječ flow na B24 avtorizacijskem sistemu. Vzpostavljena povezava med B24 in Vynamic preko HISO bridge-a. Na Vynamic se pošiljajo advice sporočila.',
+                overviewFlow: [
+                    { 
+                        label: 'Acquiring',
+                        type: 'acquiring',
+                        subFlows: [
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'Shema' },
+                                    { from: 'Shema', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Issuing',
+                        type: 'issuing',
+                        subFlows: [
+                            {
+                                subLabel: 'on-us/wts',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'ISS Banka' }
+                                ]
+                            },
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'Shema', to: 'B24' },
+                                    { from: 'B24', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Bridge (advice)',
+                        type: 'secondary',
+                        flow: [
+                            { from: 'B24', to: 'bridge' },
+                            { from: 'bridge', to: 'Vynamic', label: 'advice' }
+                        ]
+                    }
+                ],
+                flow: [
+                    { from: 'ATM/POS Terminal', to: 'B24', label: 'Transakcija' },
+                    { from: 'B24', to: 'Vynamic Bridge', label: 'Posredovanje' },
+                    { from: 'Vynamic Bridge', to: 'ISS Banka', label: 'Avtorizacija' }
+                ]
+            },
+            phase1a: {
+                title: 'Faza 1a: Issuing in POS ACQ migracija (ISS bank + xPay)',
+                status: 'completed',
+                description: 'Migracija izdajanja kartic in osnovna ACQ migracija',
+                production: 'V produkciji - junij 2025',
+                overviewDescription: 'Migracija issuinga. Vsi terminali (POS, ATM, ecomm) in povezave do shem so povezane na B24. ISS banka je parametrizirana na Vynamic. Digitizacija kartic v xPay aplikacijah poteka direktno do Vynamic sistema preko MC in VISA API klicev.',
+                overviewFlow: [
+                    { 
+                        label: 'Acquiring',
+                        type: 'acquiring',
+                        subFlows: [
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'Shema' },
+                                    { from: 'Shema', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Issuing',
+                        type: 'issuing',
+                        subFlows: [
+                            {
+                                subLabel: 'on-us/wts',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            },
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'Shema', to: 'B24' },
+                                    { from: 'B24', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                flow: [
+                    { from: 'ATM/POS Terminal', to: 'B24', label: 'Transakcija' },
+                    { from: 'B24', to: 'Vynamic TM', label: 'Avtorizacija' },
+                    { from: 'Vynamic TM', to: 'ISS Banka', label: 'Issuing' }
+                ],
+                notes: [
+                    'Vsi transakcijski podatki še ostajajo na B24',
+                    'Ni vpliva na zaledne aplikacije',
+                    'Vzpostavljeni Kafka topici za ATM in POS transakcije'
+                ]
+            },
+            phase3: {
+                title: 'Faza 3: Migracija shem (MasterCard/VISA)',
+                status: 'active',
+                description: 'Povezava direktno s plačilnimi shemami preko Vynamic',
+                production: 'V načrtovanju',
+                overviewDescription: 'Migracija povezav do Mastercard in VISA sheme. Issuing DOM/INT transakcije so usmerjene direktno na Vynamic in se pošljejo naprej v avtorizacijo do banke. ON-US in WTS transakcije se iz B24 preko HISO bridge-a pošljejo na Vynamic in usmerijo do banke. Acquiring DOM/INT transakcije se še naprej usmerjajo na shemi iz B24 sistema.',
+                overviewFlow: [
+                    { 
+                        label: 'Acquiring',
+                        type: 'acquiring',
+                        subFlows: [
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'Shema' },
+                                    { from: 'Shema', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Issuing',
+                        type: 'issuing',
+                        subFlows: [
+                            {
+                                subLabel: 'on-us/wts',
+                                flow: [
+                                    { from: 'ATM/POS/ecomm', to: 'B24' },
+                                    { from: 'B24', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            },
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'Shema', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                developmentInfo: {
+                    sections: [
+                        {
+                            title: 'Mapiranje Polj',
+                            description: 'VP TM avtorizacijska polja se mapirajo v obstoječe vmesne BO baze (ATMO, POSO, Athena, DWH)',
+                            highlight: {
+                                text: 'Cilj: Zagotoviti obstoječe procesiranje v zalednih sistemih brez večjih sprememb',
+                                type: 'info'
+                            }
+                        },
+                        {
+                            title: 'Streaming Proces',
+                            steps: [
+                                'VP TM avtorizacije se zapišejo v DN Kafka topice',
+                                'Consumanje podatkov in zapis v flat JSON strukturi (Bankart topici)',
+                                'Zapis v vmesno DN.GPSDN SQL bazo (podatki kot so na VP TM)',
+                                'Trigger za mapiranje VP vrednosti v B24 vrednosti in zapis v GPS bazo'
+                            ]
+                        },
+                        {
+                            title: 'Pomembno za Fazo 3',
+                            highlight: {
+                                text: 'Pri streamingu ISS transakcij je potrebno filtrirati ON-US in WTS transakcije, saj te obstajajo tudi na B24 in ne smejo biti podvojene v BO sistemih. V končne sisteme je potrebno iz Vynamic sistema streamati le ISS DOM/INT transakcije.',
+                                type: 'warning'
+                            }
+                        }
+                    ]
+                },
+                flow: [
+                    { from: 'ATM/POS', to: 'Shema (VISA/MC)', label: 'ISS DOM/INT', type: 'issuing' },
+                    { from: 'Shema', to: 'Vynamic TM', label: 'Routing' },
+                    { from: 'Vynamic TM', to: 'ISS Banka', label: 'Avtorizacija' },
+                    { from: 'ATM/POS', to: 'B24', label: 'ACQ DOM/INT', type: 'acquiring' },
+                    { from: 'B24', to: 'Shema', label: 'Routing' }
+                ],
+                notes: [
+                    'ON-US in WTS ostajajo na obeh sistemih (B24 + Vynamic)',
+                    'ISS DOM/INT samo na Vynamic - potreben streaming v BO',
+                    'ACQ DOM/INT ostaja na B24',
+                    'Potrebna filtracija ON-US in WTS pri streamingu'
+                ],
+                impact: [
+                    'ATMO: ISS transakcijska poročila (17-704, 17-705)',
+                    'Athena: ISS poročilo 57-534, SMS storitve',
+                    'DWH: Vir B24 + Vynamic'
+                ]
+            },
+            phase1b: {
+                title: 'Faza 1b: POS ACQ migracija',
+                status: 'planned',
+                description: 'Migracija POS terminalov in ostalih procesorjev (SIA, Nets, Mstart)',
+                production: 'Načrtovano',
+                overviewDescription: 'POS in e-comm acquiring migracija.',
+                overviewFlow: [
+                    { 
+                        label: 'Acquiring',
+                        type: 'acquiring',
+                        subFlows: [
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'POS/ecomm', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'Shema' },
+                                    { from: 'Shema', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Issuing',
+                        type: 'issuing',
+                        subFlows: [
+                            {
+                                subLabel: 'on-us/wts',
+                                flow: [
+                                    { from: 'POS/ecomm', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            },
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'Shema', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                flow: [
+                    { from: 'POS Terminal', to: 'Vynamic TM', label: 'Acquiring' },
+                    { from: 'Vynamic TM', to: 'Acquiring Procesor', label: 'Processing' }
+                ],
+                impact: [
+                    'POSO: Knjiženje transakcij v CMS online',
+                    'POSO: Trgovska poročila (statistična v DWH)'
+                ]
+            },
+            phase2: {
+                title: 'Faza 2: ATM ACQ in Ixopay migracija',
+                status: 'planned',
+                description: 'Migracija ATM acquiring procesiranja',
+                production: 'Načrtovano',
+                overviewDescription: 'ATM acquiring migracija.',
+                overviewFlow: [
+                    { 
+                        label: 'Acquiring',
+                        type: 'acquiring',
+                        subFlows: [
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'ATM', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'Shema' },
+                                    { from: 'Shema', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    },
+                    { 
+                        label: 'Issuing',
+                        type: 'issuing',
+                        subFlows: [
+                            {
+                                subLabel: 'on-us/wts',
+                                flow: [
+                                    { from: 'ATM', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            },
+                            {
+                                subLabel: 'dom/int',
+                                flow: [
+                                    { from: 'Shema', to: 'Vynamic' },
+                                    { from: 'Vynamic', to: 'ISS Banka' }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                flow: [
+                    { from: 'ATM Terminal', to: 'Vynamic TM', label: 'Acquiring' },
+                    { from: 'Vynamic TM', to: 'Ixopay', label: 'Processing' }
+                ]
+            }
+        };
+
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const tabId = button.getAttribute('data-tab');
+                
+                // Update active tab
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                    btn.classList.add('text-gray-600', 'hover:text-gray-900', 'hover:bg-gray-50');
+                });
+                
+                button.classList.remove('text-gray-600', 'hover:text-gray-900', 'hover:bg-gray-50');
+                button.classList.add('text-blue-600', 'border-b-2', 'border-blue-600', 'bg-blue-50');
+                
+                // Update tab content
+                document.querySelectorAll('.tab-panel').forEach(panel => {
+                    panel.classList.add('hidden');
+                    panel.classList.remove('active');
+                });
+                
+                document.getElementById(`${tabId}-content`).classList.remove('hidden');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+                
+                activeTab = tabId;
+            });
+        });
+
+        // Phase selection functionality
+        document.querySelectorAll('.phase-button').forEach(button => {
+            button.addEventListener('click', () => {
+                const phaseId = button.getAttribute('data-phase');
+                
+                // Update phase buttons
+                document.querySelectorAll('.phase-button').forEach(btn => {
+                    btn.classList.remove('scale-105');
+                    btn.classList.add('hover:scale-105');
+                    
+                    const phaseContainer = btn.closest('.phase-container');
+                    const phaseNumber = phaseContainer.querySelector('.w-10');
+                    
+                    // Reset all phase numbers to default styling
+                    if (btn.getAttribute('data-phase') === 'phase0') {
+                        phaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-100 text-green-700 border-green-300';
+                    } else if (btn.getAttribute('data-phase') === 'phase1a') {
+                        phaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-100 text-green-700 border-green-300';
+                    } else if (btn.getAttribute('data-phase') === 'phase3') {
+                        phaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-blue-100 text-blue-700 border-blue-300';
+                    } else {
+                        phaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-gray-100 text-gray-500 border-gray-300';
+                    }
+                });
+                
+                // Set active phase
+                button.classList.remove('hover:scale-105');
+                button.classList.add('scale-105');
+                
+                const activePhaseNumber = button.querySelector('.w-10');
+                
+                if (phaseId === 'phase0') {
+                    activePhaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-500 text-white border-green-600';
+                } else if (phaseId === 'phase1a') {
+                    activePhaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-green-500 text-white border-green-600';
+                } else if (phaseId === 'phase3') {
+                    activePhaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-blue-500 text-white border-blue-600';
+                } else {
+                    activePhaseNumber.className = 'w-10 h-10 rounded-full flex items-center justify-center font-semibold text-sm mb-2 border-2 bg-gray-500 text-white border-gray-600';
+                }
+                
+                selectedOverviewPhase = phaseId;
+                updatePhaseDetails();
+                updateDevelopmentInfo();
+            });
+        });
+
+        // Function to update phase details
+        function updatePhaseDetails() {
+            const phase = phases[selectedOverviewPhase];
+            const detailsContainer = document.getElementById('phase-details');
+            
+            if (!phase) return;
+            
+            let flowHtml = '';
+            
+            if (selectedOverviewPhase === 'phase0' || selectedOverviewPhase === 'phase1a' || 
+                selectedOverviewPhase === 'phase3' || selectedOverviewPhase === 'phase1b' || 
+                selectedOverviewPhase === 'phase2') {
+                
+                // Special rendering for phases with multiple flows and subflows
+                flowHtml = '<div class="space-y-4">';
+                phase.overviewFlow.forEach((flowGroup, groupIdx) => {
+                    flowHtml += `
+                        <div class="space-y-2">
+                            <div class="font-semibold text-sm text-gray-700">
+                                ${flowGroup.label}
+                            </div>
+                    `;
+                    
+                    if (flowGroup.subFlows) {
+                        // Render sub-flows if they exist
+                        flowGroup.subFlows.forEach((subFlow, subIdx) => {
+                            flowHtml += `
+                                <div class="ml-4 space-y-2">
+                                    <div class="text-xs text-gray-600 italic">
+                                        ${subFlow.subLabel}
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-3">
+                            `;
+                            
+                            subFlow.flow.forEach((step, idx) => {
+                                const bgClass = flowGroup.type === 'acquiring' 
+                                    ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                                    : flowGroup.type === 'issuing'
+                                    ? 'bg-green-100 text-green-800 border border-green-300'
+                                    : 'bg-orange-100 text-orange-800 border border-orange-300';
+                                
+                                flowHtml += `
+                                    <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                                        ${step.from}
+                                    </div>
+                                    <div class="flex flex-col items-center">
+                                        <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                        ${step.label ? `<span class="text-xs text-gray-500 mt-1">${step.label}</span>` : ''}
+                                    </div>
+                                `;
+                                
+                                if (idx === subFlow.flow.length - 1) {
+                                    flowHtml += `
+                                        <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                                            ${step.to}
+                                        </div>
+                                    `;
+                                }
+                            });
+                            
+                            flowHtml += `
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        // Render simple flow without sub-flows
+                        flowHtml += '<div class="flex flex-wrap items-center gap-3">';
+                        
+                        flowGroup.flow.forEach((step, idx) => {
+                            const bgClass = flowGroup.type === 'acquiring' 
+                                ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                                : flowGroup.type === 'issuing'
+                                ? 'bg-green-100 text-green-800 border border-green-300'
+                                : 'bg-orange-100 text-orange-800 border border-orange-300';
+                            
+                            flowHtml += `
+                                <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                                    ${step.from}
+                                </div>
+                                <div class="flex flex-col items-center">
+                                    <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                                    ${step.label ? `<span class="text-xs text-gray-500 mt-1">${step.label}</span>` : ''}
+                                </div>
+                            `;
+                            
+                            if (idx === flowGroup.flow.length - 1) {
+                                flowHtml += `
+                                    <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                                        ${step.to}
+                                    </div>
+                                `;
+                            }
+                        });
+                        
+                        flowHtml += '</div>';
+                    }
+                    
+                    flowHtml += '</div>';
+                });
+                flowHtml += '</div>';
+            } else {
+                // Standard rendering for other phases
+                flowHtml = '<div class="flex flex-wrap items-center gap-3">';
+                
+                phase.overviewFlow.forEach((step, idx) => {
+                    const bgClass = step.type === 'issuing' 
+                        ? 'bg-green-100 text-green-800 border border-green-300'
+                        : step.type === 'acquiring'
+                        ? 'bg-purple-100 text-purple-800 border border-purple-300'
+                        : step.type === 'secondary'
+                        ? 'bg-orange-100 text-orange-800 border border-orange-300'
+                        : 'bg-blue-100 text-blue-800 border border-blue-300';
+                    
+                    flowHtml += `
+                        <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                            ${step.from}
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <i data-lucide="arrow-right" class="w-5 h-5 text-gray-400"></i>
+                            ${step.label ? `<span class="text-xs text-gray-500 mt-1">${step.label}</span>` : ''}
+                        </div>
+                        <div class="px-4 py-2 rounded-lg font-medium text-sm ${bgClass}">
+                            ${step.to}
+                        </div>
+                    `;
+                    
+                    if (idx < phase.overviewFlow.length - 1) {
+                        flowHtml += '<div class="w-full h-px bg-gray-300 my-2"></div>';
+                    }
+                });
+                
+                flowHtml += '</div>';
+            }
+            
+            detailsContainer.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-3">${phase.title}</h3>
+                <p class="text-gray-600 mb-4">${phase.overviewDescription}</p>
+                
+                <div class="bg-gray-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-gray-700 mb-3">Flow Avtorizacij</h4>
+                    ${flowHtml}
+                </div>
+            `;
+            
+            // Reinitialize icons in the new content
+            lucide.createIcons();
+        }
+
+        // Function to update development info
+        function updateDevelopmentInfo() {
+            const phase = phases[selectedOverviewPhase];
+            const infoContainer = document.getElementById('development-info');
+            
+            if (!phase) return;
+            
+            infoContainer.innerHTML = `
+                <h3 class="font-semibold text-lg mb-4 text-gray-800">Ključne Informacije za Razvoj</h3>
+            `;
+            
+            if (phase.developmentInfo) {
+                let infoHtml = '<div class="space-y-4">';
+                
+                phase.developmentInfo.sections.forEach((section, idx) => {
+                    infoHtml += `
+                        <div>
+                            <h4 class="font-semibold text-gray-700 mb-2">${section.title}</h4>
+                    `;
+                    
+                    if (section.description) {
+                        infoHtml += `<p class="text-sm text-gray-600 mb-2">${section.description}</p>`;
+                    }
+                    
+                    if (section.steps) {
+                        infoHtml += '<ul class="space-y-2 text-sm text-gray-600">';
+                        
+                        section.steps.forEach((step, stepIdx) => {
+                            infoHtml += `
+                                <li class="flex items-start gap-2">
+                                    <span class="text-blue-500 font-bold">${stepIdx + 1}.</span>
+                                    <span>${step}</span>
+                                </li>
+                            `;
+                        });
+                        
+                        infoHtml += '</ul>';
+                    }
+                    
+                    if (section.highlight) {
+                        const bgClass = section.highlight.type === 'info' 
+                            ? 'bg-blue-50 border-blue-200' 
+                            : 'bg-orange-50 border-orange-200';
+                        const textClass = section.highlight.type === 'info' 
+                            ? 'text-blue-800' 
+                            : 'text-orange-800';
+                        
+                        infoHtml += `
+                            <div class="p-3 rounded border ${bgClass}">
+                                <p class="text-sm ${textClass}">
+                                    ${section.highlight.text}
+                                </p>
+                            </div>
+                        `;
+                    }
+                    
+                    infoHtml += '</div>';
+                });
+                
+                infoHtml += '</div>';
+                infoContainer.innerHTML += infoHtml;
+            } else {
+                infoContainer.innerHTML += `
+                    <p class="text-sm text-gray-500 italic">Ni dodatnih informacij za to fazo.</p>
+                `;
+            }
+        }
+
+        // Initialize the page
+        updatePhaseDetails();
+        updateDevelopmentInfo();
+    </script>
+</body>
+</html>
